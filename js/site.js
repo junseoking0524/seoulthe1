@@ -226,7 +226,7 @@
     var h = document.getElementById('site-header');
     if (h) { h.className = 'site-header'; h.innerHTML = headerHTML(page); h.insertAdjacentHTML('afterend', mobileNavHTML()); }
     var f = document.getElementById('site-footer');
-    if (f) { f.className = 'site-footer'; f.innerHTML = footerHTML(); }
+    if (f && !f.innerHTML.trim()) { f.className = 'site-footer'; f.innerHTML = footerHTML(); }
     initAbout();
     initMega(); initMobile(); initReveal(); initGallery(); initSpy();
   });

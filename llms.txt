@@ -34,3 +34,13 @@
 - [오시는 길](https://www.seoulthe1.com/location)
 - [비급여 항목](https://www.seoulthe1.com/fees)
 - [공식 블로그](https://blog.naver.com/seoulthe1)
+
+## 질환별 안내
+- [목디스크](https://www.seoulthe1.com/conditions/neck-disc): 목디스크, 수술 없이 치료할 수 있나요?
+- [허리디스크](https://www.seoulthe1.com/conditions/lumbar-disc): 허리디스크, 다리까지 저린 이유와 비수술 치료
+- [척추관협착증](https://www.seoulthe1.com/conditions/spinal-stenosis): 척추관협착증, 걸으면 다리가 저린 이유
+- [오십견](https://www.seoulthe1.com/conditions/frozen-shoulder): 오십견, 팔이 올라가지 않을 때
+- [회전근개 질환](https://www.seoulthe1.com/conditions/rotator-cuff): 어깨 통증, 회전근개 힘줄 문제일 수 있습니다
+- [무릎 통증](https://www.seoulthe1.com/conditions/knee-pain): 무릎 통증, 원인에 따라 치료가 다릅니다
+- [테니스엘보](https://www.seoulthe1.com/conditions/tennis-elbow): 테니스엘보, 테니스를 안 쳐도 생기는 팔꿈치 통증
+- [손목터널증후군](https://www.seoulthe1.com/conditions/carpal-tunnel): 손목터널증후군, 밤에 손이 저려 깬다면
