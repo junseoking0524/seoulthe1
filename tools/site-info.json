@@ -1,0 +1,38 @@
+{
+  "name": "서울더원마취통증의학과의원",
+  "alternateName": [
+    "서울더원마취통증의학과",
+    "서울더원통증의학과",
+    "Seoul The One Pain Clinic"
+  ],
+  "domain": "https://www.seoulthe1.com",
+  "phone": "031-697-8972",
+  "address": {
+    "line1": "경기 성남시 분당구 판교로255번길 9-22",
+    "line2": "판교우림더블유시티 2층 218,223호 (삼평동)",
+    "street": "판교로255번길 9-22 판교우림더블유시티 2층 218, 223호 (삼평동)",
+    "locality": "성남시 분당구",
+    "region": "경기도"
+  },
+  "geo": {
+    "lat": 37.40199,
+    "lng": 127.10666
+  },
+  "hours": {
+    "weekday_open": "09:00",
+    "weekday_close": "20:00",
+    "lunch": "13:30 – 14:30",
+    "closed": "주말·공휴일 휴진",
+    "note": "※ 도수치료 · 물리치료는 점심시간 없이 진료"
+  },
+  "booking": "https://booking.naver.com/booking/13/bizes/1378738",
+  "blog": "https://blog.naver.com/seoulthe1",
+  "sameAs": [
+    "https://blog.naver.com/seoulthe1"
+  ],
+  "taxID": "577-06-03571",
+  "doctor": {
+    "name": "이원종",
+    "title": "대표원장"
+  }
+}

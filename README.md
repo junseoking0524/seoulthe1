@@ -37,7 +37,24 @@
 - `doctor.jpg / doctor-stand.jpg / doctor-arms.jpg` : 대표원장
 - `proc-inject.jpg / carm-monitor.jpg / carm-device.jpg / equipment.png` : 시술·장비
 
-## 연락처/링크 수정
+## 연락처·진료시간·질환 페이지 일괄 수정 (tools/)
+병원 정보와 질환별 페이지는 아래 두 파일이 원본입니다. 수정 후 스크립트를 한 번 실행하면 모든 페이지에 반영됩니다.
+
+| 파일 | 내용 |
+|------|------|
+| `tools/site-info.json` | 주소·전화·진료시간·예약/블로그 링크·원장 |
+| `tools/conditions.json` | 질환별 페이지 본문 (원장 감수 시 `review.date` 입력 → 감수 표시 자동 추가) |
+
+```
+python3 tools/build.py
+```
+
+자동 갱신: 전 페이지 푸터, 병원 구조화 데이터(schema), `js/site.js` 연락처 설정값, `conditions/` 페이지, `sitemap.xml`, `llms.txt`, `llms-full.txt`
+직접 수정: `hours.html`, `location.html` 본문의 시간·주소 문구
+
+질환별 페이지(`/conditions`)는 메뉴에 노출하지 않고 sitemap·llms.txt로만 검색엔진/AI에 공개합니다.
+
+## 연락처/링크 수정 (참고)
 `js/site.js` 상단의 설정값에서 한 번에 바꿀 수 있습니다.
 - 전화: `PHONE`, `PHONE_TEL`
 - 네이버 예약: `BOOK_URL` = https://booking.naver.com/booking/13/bizes/1378738

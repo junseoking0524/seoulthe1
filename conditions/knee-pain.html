@@ -11,39 +11,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBarunGothic/NanumBarunGothic.css">
 <link rel="stylesheet" href="css/style.css">
-<style>
-.cd-wrap{max-width:860px;margin:0 auto;padding:56px 20px 70px}
-.cd-sum{padding:24px 26px;background:var(--soft,#eef3fb);border-left:4px solid var(--navy,#1b3f96);border-radius:10px;font-size:16px;line-height:1.85;color:var(--ink,#1a2233)}
-.cd-wrap h2{margin:48px 0 14px;font-size:22px;font-weight:800;color:var(--ink,#1a2233)}
-.cd-wrap p,.cd-wrap li{font-size:15.5px;line-height:1.85;color:#3a4556}
-.cd-wrap ul{margin:0;padding-left:20px}
-.cd-wrap li{margin:4px 0}
-.cd-tx{display:grid;gap:12px}
-.cd-tx a{display:block;padding:18px 20px;border:1.5px solid #e0e6f0;border-radius:12px;text-decoration:none;transition:border-color .2s}
-.cd-tx a:hover{border-color:var(--navy,#1b3f96)}
-.cd-tx b{display:block;font-size:16px;color:var(--navy,#1b3f96);margin-bottom:4px}
-.cd-tx span{font-size:14.5px;line-height:1.75;color:#4a5568}
-.cd-red{padding:18px 22px;background:#fff4ef;border-radius:10px;border:1px solid #ffd6c2}
-.cd-faq details{border-bottom:1px solid #e6eaf1;padding:14px 2px}
-.cd-faq summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--ink,#1a2233)}
-.cd-faq details p{margin:10px 0 0}
-.cd-rel{display:flex;flex-wrap:wrap;gap:8px}
-.cd-rel a{padding:8px 16px;border-radius:20px;background:var(--paper,#f6f8fb);color:var(--navy,#1b3f96);font-weight:700;font-size:14px;text-decoration:none}
-.cd-cta{margin-top:44px;padding:26px;border-radius:14px;background:var(--navy,#1b3f96);color:#fff;text-align:center}
-.cd-cta p{color:#dfe7f7;margin:0 0 14px}
-.cd-cta a{display:inline-block;margin:4px;padding:11px 22px;border-radius:26px;background:#fff;color:var(--navy,#1b3f96);font-weight:800;text-decoration:none}
-.cd-note{margin-top:28px;font-size:13px!important;color:#8090a5!important}
-</style>
+<link rel="stylesheet" href="css/conditions.css">
 <link rel="canonical" href="https://www.seoulthe1.com/conditions/knee-pain">
-<script type="application/ld+json">
+<script type="application/ld+json" id="site-schema">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MedicalClinic", "MedicalBusiness"],
+      "@type": [
+        "MedicalClinic",
+        "MedicalBusiness"
+      ],
       "@id": "https://www.seoulthe1.com/#clinic",
       "name": "서울더원마취통증의학과의원",
-      "alternateName": ["서울더원마취통증의학과", "서울더원통증의학과", "Seoul The One Pain Clinic"],
+      "alternateName": [
+        "서울더원마취통증의학과",
+        "서울더원통증의학과",
+        "Seoul The One Pain Clinic"
+      ],
       "description": "경기도 성남시 분당구 판교(삼평동 판교우림더블유시티 2층)에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 20시까지 야간진료.",
       "url": "https://www.seoulthe1.com/",
       "telephone": "+82-31-697-8972",
@@ -58,28 +43,73 @@
         "addressRegion": "경기도",
         "addressCountry": "KR"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": 37.40199, "longitude": 127.10666 },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.40199,
+        "longitude": 127.10666
+      },
       "hasMap": "https://map.naver.com/p/search/서울더원마취통증의학과의원",
-      "areaServed": ["판교", "판교테크노밸리", "분당구", "성남시"],
+      "areaServed": [
+        "판교",
+        "판교테크노밸리",
+        "분당구",
+        "성남시"
+      ],
       "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00" }
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
       ],
       "isAcceptingNewPatients": true,
       "availableService": [
-        { "@type": "MedicalTherapy", "name": "관절치료 (SI 치료, 초음파 유도 주사치료)" },
-        { "@type": "MedicalTherapy", "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)" },
-        { "@type": "MedicalProcedure", "name": "신경성형시술 (PEN, 경막외 신경성형술)" },
-        { "@type": "MedicalTherapy", "name": "DNA(PDRN) 재생주사" },
-        { "@type": "MedicalTherapy", "name": "수액치료 (IV Therapy)" },
-        { "@type": "MedicalTherapy", "name": "체외충격파 (ESWT)" },
-        { "@type": "MedicalTherapy", "name": "도수치료" }
+        {
+          "@type": "MedicalTherapy",
+          "name": "관절치료 (SI 치료, 초음파 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "신경성형시술 (PEN, 경막외 신경성형술)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "DNA(PDRN) 재생주사"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "수액치료 (IV Therapy)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "체외충격파 (ESWT)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "도수치료"
+        }
       ],
-      "employee": { "@id": "https://www.seoulthe1.com/#doctor" },
+      "employee": {
+        "@id": "https://www.seoulthe1.com/#doctor"
+      },
       "potentialAction": {
         "@type": "ReserveAction",
         "target": "https://booking.naver.com/booking/13/bizes/1378738"
       },
-      "sameAs": ["https://blog.naver.com/seoulthe1"]
+      "sameAs": [
+        "https://blog.naver.com/seoulthe1"
+      ]
     },
     {
       "@type": "Person",
@@ -87,20 +117,49 @@
       "name": "이원종",
       "jobTitle": "대표원장",
       "description": "마취통증의학과 전문의, 대한통증학회 통증분과인증의. 서울대학교병원 마취통증의학과 전공의 및 통증센터 전임의 수료.",
-      "hasOccupation": { "@type": "Occupation", "name": "마취통증의학과 전문의" },
-      "knowsAbout": ["통증의학", "마취통증의학", "초음파 유도 주사치료", "C-arm 유도 주사치료", "경막외 신경성형술"],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "마취통증의학과 전문의"
+      },
+      "knowsAbout": [
+        "통증의학",
+        "마취통증의학",
+        "초음파 유도 주사치료",
+        "C-arm 유도 주사치료",
+        "경막외 신경성형술"
+      ],
       "image": "https://www.seoulthe1.com/images/doctor.jpg",
       "url": "https://www.seoulthe1.com/about#doctor",
-      "worksFor": { "@id": "https://www.seoulthe1.com/#clinic" },
+      "worksFor": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      },
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 의과대학" },
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 공과대학" }
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 의과대학"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 공과대학"
+        }
       ],
       "memberOf": [
-        { "@type": "Organization", "name": "대한마취통증의학회" },
-        { "@type": "Organization", "name": "대한통증학회" },
-        { "@type": "Organization", "name": "대한통증연구학회" },
-        { "@type": "Organization", "name": "대한척추통증학회" }
+        {
+          "@type": "Organization",
+          "name": "대한마취통증의학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증연구학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한척추통증학회"
+        }
       ]
     },
     {
@@ -109,7 +168,9 @@
       "url": "https://www.seoulthe1.com/",
       "name": "서울더원마취통증의학과의원",
       "inLanguage": "ko-KR",
-      "publisher": { "@id": "https://www.seoulthe1.com/#clinic" }
+      "publisher": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      }
     }
   ]
 }
@@ -123,15 +184,19 @@
       "@id": "https://www.seoulthe1.com/conditions/knee-pain#page",
       "url": "https://www.seoulthe1.com/conditions/knee-pain",
       "name": "무릎 통증, 원인에 따라 치료가 다릅니다",
+      "headline": "무릎 통증, 원인에 따라 치료가 다릅니다",
       "description": "무릎 통증은 퇴행성 관절염, 힘줄·인대의 염증, 연골판 손상 등 원인이 다양합니다. 진찰과 X-ray, 초음파로 원인을 확인한 뒤 주사치료, 체외충격파, 운동치료 등을 원인에 맞게 시행합니다.",
       "inLanguage": "ko-KR",
-      "lastReviewed": "2026-12-07",
       "dateModified": "2026-12-07",
       "isPartOf": {
         "@id": "https://www.seoulthe1.com/#website"
       },
       "publisher": {
         "@id": "https://www.seoulthe1.com/#clinic"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "환자 및 보호자"
       },
       "about": {
         "@type": "MedicalCondition",
@@ -141,6 +206,24 @@
           "거위발건염",
           "슬개건염",
           "Knee Pain"
+        ],
+        "signOrSymptom": [
+          {
+            "@type": "MedicalSymptom",
+            "name": "계단을 내려가거나 앉았다 일어날 때 통증"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "아침에 무릎이 뻣뻣함"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "무릎이 붓거나 물이 찬 느낌"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "무릎 안쪽이나 앞쪽의 국소 통증"
+          }
         ],
         "possibleTreatment": [
           {
@@ -207,8 +290,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "치료안내",
-          "item": "https://www.seoulthe1.com/treatment"
+          "name": "질환별 안내",
+          "item": "https://www.seoulthe1.com/conditions"
         },
         {
           "@type": "ListItem",
@@ -231,19 +314,23 @@
 </section>
 
 <article class="cd-wrap">
+  <nav class="cd-crumb"><a href="conditions">질환별 안내</a> › 무릎 통증</nav>
   <h2 style="margin-top:0">무릎 통증, 원인에 따라 치료가 다릅니다</h2>
   <div class="cd-sum">무릎 통증은 퇴행성 관절염, 힘줄·인대의 염증, 연골판 손상 등 원인이 다양합니다. 진찰과 X-ray, 초음파로 원인을 확인한 뒤 주사치료, 체외충격파, 운동치료 등을 원인에 맞게 시행합니다.</div>
 
-  <h2>이런 증상이 있나요?</h2>
+  <h2>한눈에 보기</h2>
+  <table class="cd-facts"><tr><th>질환명</th><td>무릎 통증 (퇴행성 무릎 관절염, 거위발건염, 슬개건염)</td></tr><tr><th>영문명</th><td>Knee Pain</td></tr><tr><th>주요 증상</th><td>계단을 내려가거나 앉았다 일어날 때 통증 · 아침에 무릎이 뻣뻣함 · 무릎이 붓거나 물이 찬 느낌</td></tr><tr><th>흔히 생기는 분</th><td>중장년, 운동량이 갑자기 늘어난 분</td></tr><tr><th>진료과</th><td>마취통증의학과(통증의학과)</td></tr><tr><th>본원 치료</th><td>관절치료 (SI 치료) · 재생주사 · 체외충격파 (ESWT) · 도수치료·운동치료</td></tr></table>
+
+  <h2>무릎 통증 증상</h2>
   <ul><li>계단을 내려가거나 앉았다 일어날 때 통증</li><li>아침에 무릎이 뻣뻣함</li><li>무릎이 붓거나 물이 찬 느낌</li><li>무릎 안쪽이나 앞쪽의 국소 통증</li></ul>
 
-  <h2>원인</h2>
+  <h2>무릎 통증 원인</h2>
   <p>나이에 따른 연골 마모, 과체중, 갑작스러운 운동량 증가, 무릎을 많이 쓰는 반복 동작 등이 원인이 됩니다.</p>
 
-  <h2>진단</h2>
+  <h2>무릎 통증 진단</h2>
   <p>통증 위치와 무릎의 안정성을 진찰하고, X-ray로 관절 간격과 연골 마모 정도를 확인합니다. 초음파로 힘줄·인대의 염증과 관절 내 물참 여부를 확인합니다.</p>
 
-  <h2>서울더원마취통증의학과의원의 치료</h2>
+  <h2>무릎 통증 치료 (서울더원마취통증의학과의원)</h2>
   <p>진찰과 검사 결과에 따라 아래 치료 중 필요한 방법을 선택하거나 함께 시행합니다.</p>
   <div class="cd-tx"><a href="treatment.html#care-01"><b>관절치료 (SI 치료)</b><span>초음파로 무릎 관절과 힘줄을 직접 보면서 통증 부위에 정확하게 주사치료를 시행합니다.</span></a><a href="treatment.html#care-04"><b>재생주사</b><span>손상된 조직의 회복을 돕기 위해 DNA(PDRN) 재생주사를 고려할 수 있습니다.</span></a><a href="treatment.html#care-05"><b>체외충격파 (ESWT)</b><span>만성 힘줄염 등에서 통증 완화와 회복을 돕기 위해 사용합니다.</span></a><a href="treatment.html#care-06"><b>도수치료·운동치료</b><span>허벅지 앞쪽 근육 등 무릎을 지지하는 근력을 키워 관절 부담을 줄입니다.</span></a></div>
 
@@ -253,11 +340,14 @@
   <h2>바로 진료가 필요한 경우</h2>
   <div class="cd-red"><p style="margin:0">무릎이 갑자기 심하게 붓고 열이 나며 붉어지면 감염이나 통풍 등의 가능성이 있으므로 바로 진료를 받으세요.</p></div>
 
-  <h2>자주 묻는 질문</h2>
+  <h2>무릎 통증 자주 묻는 질문</h2>
   <div class="cd-faq"><details open><summary>Q. 무릎이 아파도 걷기 운동을 해도 되나요?</summary><p>A. 통증이 심하지 않다면 평지 걷기는 무릎 주변 근력 유지에 도움이 됩니다. 걷고 난 뒤 붓거나 통증이 심해지면 운동량을 줄이고 진료를 받으세요.</p></details><details open><summary>Q. 무릎에서 소리가 나는데 괜찮은가요?</summary><p>A. 통증 없이 나는 소리는 대부분 문제가 되지 않습니다. 소리와 함께 통증이나 붓기, 걸리는 느낌이 있다면 진찰이 필요합니다.</p></details><details open><summary>Q. X-ray만으로 원인을 알 수 있나요?</summary><p>A. X-ray는 뼈와 관절 간격을 보는 데 유용하지만 힘줄과 인대는 잘 보이지 않습니다. 필요 시 초음파 검사를 함께 시행합니다.</p></details></div>
 
+  <h2>판교에서 무릎 통증 진료</h2>
+  <p>서울더원마취통증의학과의원은 판교테크노밸리(삼평동) 판교우림더블유시티 2층에 있습니다. 판교·분당·성남 지역에서 무릎 통증 비수술 치료를 찾는 분들이 평일 저녁 20시까지 진료받을 수 있습니다.</p>
+
   <h2>함께 보면 좋은 질환</h2>
-  <div class="cd-rel"><a href="conditions/spinal-stenosis">척추관협착증</a><a href="conditions/lumbar-disc">허리디스크</a><a href="conditions/tennis-elbow">테니스엘보</a></div>
+  <div class="cd-rel"><a href="conditions/spinal-stenosis">척추관협착증</a><a href="conditions/lumbar-disc">허리디스크</a><a href="conditions/tennis-elbow">테니스엘보</a><a href="conditions">전체 질환 보기</a></div>
 
   <div class="cd-cta">
     <p>판교 우림W시티 2층 · 평일 09:00~20:00 야간진료</p>

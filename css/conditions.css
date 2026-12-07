@@ -1,0 +1,34 @@
+/* 질환별 안내 페이지 (conditions/) */
+.cd-wrap{max-width:860px;margin:0 auto;padding:56px 20px 70px}
+.cd-crumb{font-size:13px;color:#8090a5;margin-bottom:14px}
+.cd-crumb a{color:var(--navy,#1b3f96);text-decoration:none;font-weight:700}
+.cd-sum{padding:24px 26px;background:var(--soft,#eef3fb);border-left:4px solid var(--navy,#1b3f96);border-radius:10px;font-size:16px;line-height:1.85;color:var(--ink,#1a2233)}
+.cd-wrap h2{margin:48px 0 14px;font-size:22px;font-weight:800;color:var(--ink,#1a2233)}
+.cd-wrap p,.cd-wrap li{font-size:15.5px;line-height:1.85;color:#3a4556}
+.cd-wrap ul{margin:0;padding-left:20px}
+.cd-wrap li{margin:4px 0}
+.cd-facts{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7}
+.cd-facts th{width:120px;text-align:left;vertical-align:top;padding:12px 14px;background:var(--paper,#f6f8fb);color:var(--navy,#1b3f96);font-weight:700;border-bottom:1px solid #e6eaf1}
+.cd-facts td{padding:12px 14px;color:#3a4556;border-bottom:1px solid #e6eaf1}
+.cd-tx{display:grid;gap:12px}
+.cd-tx a{display:block;padding:18px 20px;border:1.5px solid #e0e6f0;border-radius:12px;text-decoration:none;transition:border-color .2s}
+.cd-tx a:hover{border-color:var(--navy,#1b3f96)}
+.cd-tx b{display:block;font-size:16px;color:var(--navy,#1b3f96);margin-bottom:4px}
+.cd-tx span{font-size:14.5px;line-height:1.75;color:#4a5568}
+.cd-red{padding:18px 22px;background:#fff4ef;border-radius:10px;border:1px solid #ffd6c2}
+.cd-faq details{border-bottom:1px solid #e6eaf1;padding:14px 2px}
+.cd-faq summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--ink,#1a2233)}
+.cd-faq details p{margin:10px 0 0}
+.cd-rel{display:flex;flex-wrap:wrap;gap:8px}
+.cd-rel a{padding:8px 16px;border-radius:20px;background:var(--paper,#f6f8fb);color:var(--navy,#1b3f96);font-weight:700;font-size:14px;text-decoration:none}
+.cd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.cd-card{display:block;padding:20px 22px;border:1.5px solid #e0e6f0;border-radius:12px;text-decoration:none;transition:border-color .2s}
+.cd-card:hover{border-color:var(--navy,#1b3f96)}
+.cd-card b{display:block;font-size:17px;color:var(--navy,#1b3f96)}
+.cd-card em{display:block;font-style:normal;font-size:13px;color:#8090a5;margin:2px 0 8px}
+.cd-card span{font-size:14px;line-height:1.7;color:#4a5568}
+.cd-cta{margin-top:44px;padding:26px;border-radius:14px;background:var(--navy,#1b3f96);color:#fff;text-align:center}
+.cd-cta p{color:#dfe7f7;margin:0 0 14px}
+.cd-cta a{display:inline-block;margin:4px;padding:11px 22px;border-radius:26px;background:#fff;color:var(--navy,#1b3f96);font-weight:800;text-decoration:none}
+.cd-note{margin-top:28px;font-size:13px!important;color:#8090a5!important}
+@media (max-width:640px){.cd-cards{grid-template-columns:1fr}.cd-facts th{width:96px}}

@@ -11,39 +11,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBarunGothic/NanumBarunGothic.css">
 <link rel="stylesheet" href="css/style.css">
-<style>
-.cd-wrap{max-width:860px;margin:0 auto;padding:56px 20px 70px}
-.cd-sum{padding:24px 26px;background:var(--soft,#eef3fb);border-left:4px solid var(--navy,#1b3f96);border-radius:10px;font-size:16px;line-height:1.85;color:var(--ink,#1a2233)}
-.cd-wrap h2{margin:48px 0 14px;font-size:22px;font-weight:800;color:var(--ink,#1a2233)}
-.cd-wrap p,.cd-wrap li{font-size:15.5px;line-height:1.85;color:#3a4556}
-.cd-wrap ul{margin:0;padding-left:20px}
-.cd-wrap li{margin:4px 0}
-.cd-tx{display:grid;gap:12px}
-.cd-tx a{display:block;padding:18px 20px;border:1.5px solid #e0e6f0;border-radius:12px;text-decoration:none;transition:border-color .2s}
-.cd-tx a:hover{border-color:var(--navy,#1b3f96)}
-.cd-tx b{display:block;font-size:16px;color:var(--navy,#1b3f96);margin-bottom:4px}
-.cd-tx span{font-size:14.5px;line-height:1.75;color:#4a5568}
-.cd-red{padding:18px 22px;background:#fff4ef;border-radius:10px;border:1px solid #ffd6c2}
-.cd-faq details{border-bottom:1px solid #e6eaf1;padding:14px 2px}
-.cd-faq summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--ink,#1a2233)}
-.cd-faq details p{margin:10px 0 0}
-.cd-rel{display:flex;flex-wrap:wrap;gap:8px}
-.cd-rel a{padding:8px 16px;border-radius:20px;background:var(--paper,#f6f8fb);color:var(--navy,#1b3f96);font-weight:700;font-size:14px;text-decoration:none}
-.cd-cta{margin-top:44px;padding:26px;border-radius:14px;background:var(--navy,#1b3f96);color:#fff;text-align:center}
-.cd-cta p{color:#dfe7f7;margin:0 0 14px}
-.cd-cta a{display:inline-block;margin:4px;padding:11px 22px;border-radius:26px;background:#fff;color:var(--navy,#1b3f96);font-weight:800;text-decoration:none}
-.cd-note{margin-top:28px;font-size:13px!important;color:#8090a5!important}
-</style>
+<link rel="stylesheet" href="css/conditions.css">
 <link rel="canonical" href="https://www.seoulthe1.com/conditions/frozen-shoulder">
-<script type="application/ld+json">
+<script type="application/ld+json" id="site-schema">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MedicalClinic", "MedicalBusiness"],
+      "@type": [
+        "MedicalClinic",
+        "MedicalBusiness"
+      ],
       "@id": "https://www.seoulthe1.com/#clinic",
       "name": "서울더원마취통증의학과의원",
-      "alternateName": ["서울더원마취통증의학과", "서울더원통증의학과", "Seoul The One Pain Clinic"],
+      "alternateName": [
+        "서울더원마취통증의학과",
+        "서울더원통증의학과",
+        "Seoul The One Pain Clinic"
+      ],
       "description": "경기도 성남시 분당구 판교(삼평동 판교우림더블유시티 2층)에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 20시까지 야간진료.",
       "url": "https://www.seoulthe1.com/",
       "telephone": "+82-31-697-8972",
@@ -58,28 +43,73 @@
         "addressRegion": "경기도",
         "addressCountry": "KR"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": 37.40199, "longitude": 127.10666 },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.40199,
+        "longitude": 127.10666
+      },
       "hasMap": "https://map.naver.com/p/search/서울더원마취통증의학과의원",
-      "areaServed": ["판교", "판교테크노밸리", "분당구", "성남시"],
+      "areaServed": [
+        "판교",
+        "판교테크노밸리",
+        "분당구",
+        "성남시"
+      ],
       "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00" }
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
       ],
       "isAcceptingNewPatients": true,
       "availableService": [
-        { "@type": "MedicalTherapy", "name": "관절치료 (SI 치료, 초음파 유도 주사치료)" },
-        { "@type": "MedicalTherapy", "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)" },
-        { "@type": "MedicalProcedure", "name": "신경성형시술 (PEN, 경막외 신경성형술)" },
-        { "@type": "MedicalTherapy", "name": "DNA(PDRN) 재생주사" },
-        { "@type": "MedicalTherapy", "name": "수액치료 (IV Therapy)" },
-        { "@type": "MedicalTherapy", "name": "체외충격파 (ESWT)" },
-        { "@type": "MedicalTherapy", "name": "도수치료" }
+        {
+          "@type": "MedicalTherapy",
+          "name": "관절치료 (SI 치료, 초음파 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "신경성형시술 (PEN, 경막외 신경성형술)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "DNA(PDRN) 재생주사"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "수액치료 (IV Therapy)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "체외충격파 (ESWT)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "도수치료"
+        }
       ],
-      "employee": { "@id": "https://www.seoulthe1.com/#doctor" },
+      "employee": {
+        "@id": "https://www.seoulthe1.com/#doctor"
+      },
       "potentialAction": {
         "@type": "ReserveAction",
         "target": "https://booking.naver.com/booking/13/bizes/1378738"
       },
-      "sameAs": ["https://blog.naver.com/seoulthe1"]
+      "sameAs": [
+        "https://blog.naver.com/seoulthe1"
+      ]
     },
     {
       "@type": "Person",
@@ -87,20 +117,49 @@
       "name": "이원종",
       "jobTitle": "대표원장",
       "description": "마취통증의학과 전문의, 대한통증학회 통증분과인증의. 서울대학교병원 마취통증의학과 전공의 및 통증센터 전임의 수료.",
-      "hasOccupation": { "@type": "Occupation", "name": "마취통증의학과 전문의" },
-      "knowsAbout": ["통증의학", "마취통증의학", "초음파 유도 주사치료", "C-arm 유도 주사치료", "경막외 신경성형술"],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "마취통증의학과 전문의"
+      },
+      "knowsAbout": [
+        "통증의학",
+        "마취통증의학",
+        "초음파 유도 주사치료",
+        "C-arm 유도 주사치료",
+        "경막외 신경성형술"
+      ],
       "image": "https://www.seoulthe1.com/images/doctor.jpg",
       "url": "https://www.seoulthe1.com/about#doctor",
-      "worksFor": { "@id": "https://www.seoulthe1.com/#clinic" },
+      "worksFor": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      },
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 의과대학" },
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 공과대학" }
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 의과대학"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 공과대학"
+        }
       ],
       "memberOf": [
-        { "@type": "Organization", "name": "대한마취통증의학회" },
-        { "@type": "Organization", "name": "대한통증학회" },
-        { "@type": "Organization", "name": "대한통증연구학회" },
-        { "@type": "Organization", "name": "대한척추통증학회" }
+        {
+          "@type": "Organization",
+          "name": "대한마취통증의학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증연구학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한척추통증학회"
+        }
       ]
     },
     {
@@ -109,7 +168,9 @@
       "url": "https://www.seoulthe1.com/",
       "name": "서울더원마취통증의학과의원",
       "inLanguage": "ko-KR",
-      "publisher": { "@id": "https://www.seoulthe1.com/#clinic" }
+      "publisher": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      }
     }
   ]
 }
@@ -123,15 +184,19 @@
       "@id": "https://www.seoulthe1.com/conditions/frozen-shoulder#page",
       "url": "https://www.seoulthe1.com/conditions/frozen-shoulder",
       "name": "오십견, 팔이 올라가지 않을 때",
+      "headline": "오십견, 팔이 올라가지 않을 때",
       "description": "오십견(유착성 관절낭염)은 어깨 관절을 감싸는 관절낭에 염증이 생기고 두꺼워지면서 통증과 함께 어깨 움직임이 모든 방향으로 제한되는 질환입니다. 시간이 지나며 호전되는 경우도 많지만 회복 기간이 길 수 있어, 주사치료와 운동치료로 통증을 줄이고 움직임을 회복하는 것이 중요합니다.",
       "inLanguage": "ko-KR",
-      "lastReviewed": "2026-12-07",
       "dateModified": "2026-12-07",
       "isPartOf": {
         "@id": "https://www.seoulthe1.com/#website"
       },
       "publisher": {
         "@id": "https://www.seoulthe1.com/#clinic"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "환자 및 보호자"
       },
       "about": {
         "@type": "MedicalCondition",
@@ -140,6 +205,24 @@
           "유착성 관절낭염",
           "동결견",
           "Frozen Shoulder (Adhesive Capsulitis)"
+        ],
+        "signOrSymptom": [
+          {
+            "@type": "MedicalSymptom",
+            "name": "밤에 심해지는 어깨 통증으로 잠을 깸"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "머리 빗기, 옷 입기, 뒷주머니에 손 넣기가 어려움"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "다른 사람이 팔을 들어 올려 줘도 잘 올라가지 않음"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "아픈 쪽으로 눕기 어려움"
+          }
         ],
         "possibleTreatment": [
           {
@@ -198,8 +281,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "치료안내",
-          "item": "https://www.seoulthe1.com/treatment"
+          "name": "질환별 안내",
+          "item": "https://www.seoulthe1.com/conditions"
         },
         {
           "@type": "ListItem",
@@ -222,19 +305,23 @@
 </section>
 
 <article class="cd-wrap">
+  <nav class="cd-crumb"><a href="conditions">질환별 안내</a> › 오십견</nav>
   <h2 style="margin-top:0">오십견, 팔이 올라가지 않을 때</h2>
   <div class="cd-sum">오십견(유착성 관절낭염)은 어깨 관절을 감싸는 관절낭에 염증이 생기고 두꺼워지면서 통증과 함께 어깨 움직임이 모든 방향으로 제한되는 질환입니다. 시간이 지나며 호전되는 경우도 많지만 회복 기간이 길 수 있어, 주사치료와 운동치료로 통증을 줄이고 움직임을 회복하는 것이 중요합니다.</div>
 
-  <h2>이런 증상이 있나요?</h2>
+  <h2>한눈에 보기</h2>
+  <table class="cd-facts"><tr><th>질환명</th><td>오십견 (유착성 관절낭염, 동결견)</td></tr><tr><th>영문명</th><td>Frozen Shoulder (Adhesive Capsulitis)</td></tr><tr><th>주요 증상</th><td>밤에 심해지는 어깨 통증으로 잠을 깸 · 머리 빗기, 옷 입기, 뒷주머니에 손 넣기가 어려움 · 다른 사람이 팔을 들어 올려 줘도 잘 올라가지 않음</td></tr><tr><th>흔히 생기는 분</th><td>40~60대, 당뇨·갑상선 질환이 있는 분</td></tr><tr><th>진료과</th><td>마취통증의학과(통증의학과)</td></tr><tr><th>본원 치료</th><td>관절치료 (SI 치료) · 도수치료·운동치료</td></tr></table>
+
+  <h2>오십견 증상</h2>
   <ul><li>밤에 심해지는 어깨 통증으로 잠을 깸</li><li>머리 빗기, 옷 입기, 뒷주머니에 손 넣기가 어려움</li><li>다른 사람이 팔을 들어 올려 줘도 잘 올라가지 않음</li><li>아픈 쪽으로 눕기 어려움</li></ul>
 
-  <h2>원인</h2>
+  <h2>오십견 원인</h2>
   <p>뚜렷한 원인 없이 생기는 경우가 많으며 40~60대에 흔합니다. 당뇨병이나 갑상선 질환이 있으면 발생 위험이 높은 것으로 알려져 있습니다.</p>
 
-  <h2>진단</h2>
+  <h2>오십견 진단</h2>
   <p>어깨 관절이 움직이는 범위를 여러 방향으로 확인합니다. 초음파로 회전근개 파열이나 석회성 건염 등 비슷한 증상을 보이는 질환을 구분하고, X-ray로 뼈와 관절 상태를 확인합니다.</p>
 
-  <h2>서울더원마취통증의학과의원의 치료</h2>
+  <h2>오십견 치료 (서울더원마취통증의학과의원)</h2>
   <p>진찰과 검사 결과에 따라 아래 치료 중 필요한 방법을 선택하거나 함께 시행합니다.</p>
   <div class="cd-tx"><a href="treatment.html#care-01"><b>관절치료 (SI 치료)</b><span>초음파로 어깨 관절과 주변 구조를 직접 보면서 정확한 위치에 주사치료를 시행해 염증과 통증을 줄입니다.</span></a><a href="treatment.html#care-06"><b>도수치료·운동치료</b><span>통증이 조절되는 범위 안에서 굳은 관절을 단계적으로 풀고 움직임을 회복합니다.</span></a></div>
 
@@ -244,11 +331,14 @@
   <h2>바로 진료가 필요한 경우</h2>
   <div class="cd-red"><p style="margin:0">넘어지거나 부딪힌 뒤 갑자기 팔을 들 수 없게 되었다면 힘줄 파열이나 골절 가능성이 있으니 바로 진료를 받으세요.</p></div>
 
-  <h2>자주 묻는 질문</h2>
+  <h2>오십견 자주 묻는 질문</h2>
   <div class="cd-faq"><details open><summary>Q. 오십견과 회전근개 파열은 어떻게 다른가요?</summary><p>A. 오십견은 다른 사람이 팔을 들어 올려 줘도 잘 올라가지 않는 반면, 회전근개 파열은 스스로는 들기 어려워도 남이 들어 주면 올라가는 경우가 많습니다. 초음파 검사로 구분할 수 있습니다.</p></details><details open><summary>Q. 오십견은 저절로 낫나요?</summary><p>A. 자연적으로 호전되기도 하지만 1~2년 이상 걸릴 수 있고, 움직임 제한이 남는 경우도 있습니다. 치료를 통해 통증 기간을 줄이고 기능 회복을 돕는 것이 좋습니다.</p></details><details open><summary>Q. 아파도 운동을 해야 하나요?</summary><p>A. 통증을 참으며 무리하게 하는 것은 좋지 않습니다. 통증이 견딜 만한 범위 안에서 꾸준히 하는 것이 중요합니다.</p></details></div>
 
+  <h2>판교에서 오십견 진료</h2>
+  <p>서울더원마취통증의학과의원은 판교테크노밸리(삼평동) 판교우림더블유시티 2층에 있습니다. 판교·분당·성남 지역에서 오십견 비수술 치료를 찾는 분들이 평일 저녁 20시까지 진료받을 수 있습니다.</p>
+
   <h2>함께 보면 좋은 질환</h2>
-  <div class="cd-rel"><a href="conditions/rotator-cuff">회전근개 질환</a><a href="conditions/neck-disc">목디스크</a><a href="conditions/tennis-elbow">테니스엘보</a></div>
+  <div class="cd-rel"><a href="conditions/rotator-cuff">회전근개 질환</a><a href="conditions/neck-disc">목디스크</a><a href="conditions/tennis-elbow">테니스엘보</a><a href="conditions">전체 질환 보기</a></div>
 
   <div class="cd-cta">
     <p>판교 우림W시티 2층 · 평일 09:00~20:00 야간진료</p>

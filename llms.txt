@@ -6,10 +6,10 @@
 
 ## 기본 정보
 - 정식 명칭: 서울더원마취통증의학과의원
-- 주소: 경기 성남시 분당구 판교로255번길 9-22 판교우림더블유시티(우림W시티) 2층 218·223호 (삼평동)
+- 주소: 경기 성남시 분당구 판교로255번길 9-22 판교우림더블유시티 2층 218,223호 (삼평동)
 - 전화: 031-697-8972
 - 진료과목: 마취통증의학과
-- 진료시간: 평일(월~금) 09:00~20:00, 점심 13:30~14:30(도수·물리치료는 점심시간 없이 진료), 주말·공휴일 휴진
+- 진료시간: 평일(월~금) 09:00~20:00, 점심 13:30 – 14:30, 주말·공휴일 휴진 (도수치료 · 물리치료는 점심시간 없이 진료)
 - 주차: 판교우림더블유시티 건물 주차장
 - 대중교통: 버스 '실리콘파크·삼성중공업'(07782) 또는 '이노밸리A동·오콘'(07666) 정류장 하차
 - 예약: 네이버 예약 https://booking.naver.com/booking/13/bizes/1378738
@@ -33,14 +33,17 @@
 - [진료시간](https://www.seoulthe1.com/hours)
 - [오시는 길](https://www.seoulthe1.com/location)
 - [비급여 항목](https://www.seoulthe1.com/fees)
+- [질환별 안내](https://www.seoulthe1.com/conditions)
 - [공식 블로그](https://blog.naver.com/seoulthe1)
 
 ## 질환별 안내
-- [목디스크](https://www.seoulthe1.com/conditions/neck-disc): 목디스크, 수술 없이 치료할 수 있나요?
-- [허리디스크](https://www.seoulthe1.com/conditions/lumbar-disc): 허리디스크, 다리까지 저린 이유와 비수술 치료
-- [척추관협착증](https://www.seoulthe1.com/conditions/spinal-stenosis): 척추관협착증, 걸으면 다리가 저린 이유
-- [오십견](https://www.seoulthe1.com/conditions/frozen-shoulder): 오십견, 팔이 올라가지 않을 때
-- [회전근개 질환](https://www.seoulthe1.com/conditions/rotator-cuff): 어깨 통증, 회전근개 힘줄 문제일 수 있습니다
-- [무릎 통증](https://www.seoulthe1.com/conditions/knee-pain): 무릎 통증, 원인에 따라 치료가 다릅니다
-- [테니스엘보](https://www.seoulthe1.com/conditions/tennis-elbow): 테니스엘보, 테니스를 안 쳐도 생기는 팔꿈치 통증
-- [손목터널증후군](https://www.seoulthe1.com/conditions/carpal-tunnel): 손목터널증후군, 밤에 손이 저려 깬다면
+- [목디스크](https://www.seoulthe1.com/conditions/neck-disc): 목디스크(경추 추간판 탈출증)는 목뼈 사이의 추간판이 밀려나와 신경을 자극해 목·어깨·팔의 통증과 저림을 일으키는 질환입니다. 대부분은 수술 없이 약물, 주사치료, 도수·운동치료 같은 비수술 치료를…
+- [허리디스크](https://www.seoulthe1.com/conditions/lumbar-disc): 허리디스크(요추 추간판 탈출증)는 허리뼈 사이의 추간판이 밀려나와 신경을 자극해 허리 통증과 함께 엉덩이·다리로 뻗치는 통증(방사통)을 일으키는 질환입니다. 상당수는 수술 없이 약물, 주사치료, 도…
+- [척추관협착증](https://www.seoulthe1.com/conditions/spinal-stenosis): 척추관협착증은 척추 안의 신경 통로(척추관)가 좁아져 신경을 누르는 질환으로, 오래 걸으면 다리가 저리고 당기다가 잠시 쉬면 나아지는 것이 특징입니다. 주로 퇴행성 변화로 50대 이후에 많이 나타나…
+- [오십견](https://www.seoulthe1.com/conditions/frozen-shoulder): 오십견(유착성 관절낭염)은 어깨 관절을 감싸는 관절낭에 염증이 생기고 두꺼워지면서 통증과 함께 어깨 움직임이 모든 방향으로 제한되는 질환입니다. 시간이 지나며 호전되는 경우도 많지만 회복 기간이 길…
+- [회전근개 질환](https://www.seoulthe1.com/conditions/rotator-cuff): 회전근개는 어깨를 감싸며 팔을 들고 돌리는 4개의 힘줄입니다. 반복 사용이나 노화로 힘줄에 염증, 석회, 파열이 생기면 팔을 들 때 통증이 나타납니다. 초음파로 힘줄 상태를 확인한 뒤 정도에 따라 …
+- [무릎 통증](https://www.seoulthe1.com/conditions/knee-pain): 무릎 통증은 퇴행성 관절염, 힘줄·인대의 염증, 연골판 손상 등 원인이 다양합니다. 진찰과 X-ray, 초음파로 원인을 확인한 뒤 주사치료, 체외충격파, 운동치료 등을 원인에 맞게 시행합니다.…
+- [테니스엘보](https://www.seoulthe1.com/conditions/tennis-elbow): 테니스엘보(외측상과염)는 팔꿈치 바깥쪽 뼈에 붙는 힘줄이 반복 사용으로 손상되어 통증이 생기는 질환입니다. 테니스를 치지 않아도 마우스·키보드 사용, 집안일, 물건 들기 등으로 흔히 생깁니다. 휴식…
+- [손목터널증후군](https://www.seoulthe1.com/conditions/carpal-tunnel): 손목터널증후군(수근관증후군)은 손목 앞쪽의 좁은 통로에서 정중신경이 눌려 엄지·검지·중지가 저리고 감각이 둔해지는 질환입니다. 손목 보조기와 생활 습관 조절, 초음파 유도 주사치료 등 비수술 치료를…
+
+전체 내용: https://www.seoulthe1.com/llms-full.txt

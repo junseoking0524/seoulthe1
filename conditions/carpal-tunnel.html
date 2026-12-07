@@ -11,39 +11,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBarunGothic/NanumBarunGothic.css">
 <link rel="stylesheet" href="css/style.css">
-<style>
-.cd-wrap{max-width:860px;margin:0 auto;padding:56px 20px 70px}
-.cd-sum{padding:24px 26px;background:var(--soft,#eef3fb);border-left:4px solid var(--navy,#1b3f96);border-radius:10px;font-size:16px;line-height:1.85;color:var(--ink,#1a2233)}
-.cd-wrap h2{margin:48px 0 14px;font-size:22px;font-weight:800;color:var(--ink,#1a2233)}
-.cd-wrap p,.cd-wrap li{font-size:15.5px;line-height:1.85;color:#3a4556}
-.cd-wrap ul{margin:0;padding-left:20px}
-.cd-wrap li{margin:4px 0}
-.cd-tx{display:grid;gap:12px}
-.cd-tx a{display:block;padding:18px 20px;border:1.5px solid #e0e6f0;border-radius:12px;text-decoration:none;transition:border-color .2s}
-.cd-tx a:hover{border-color:var(--navy,#1b3f96)}
-.cd-tx b{display:block;font-size:16px;color:var(--navy,#1b3f96);margin-bottom:4px}
-.cd-tx span{font-size:14.5px;line-height:1.75;color:#4a5568}
-.cd-red{padding:18px 22px;background:#fff4ef;border-radius:10px;border:1px solid #ffd6c2}
-.cd-faq details{border-bottom:1px solid #e6eaf1;padding:14px 2px}
-.cd-faq summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--ink,#1a2233)}
-.cd-faq details p{margin:10px 0 0}
-.cd-rel{display:flex;flex-wrap:wrap;gap:8px}
-.cd-rel a{padding:8px 16px;border-radius:20px;background:var(--paper,#f6f8fb);color:var(--navy,#1b3f96);font-weight:700;font-size:14px;text-decoration:none}
-.cd-cta{margin-top:44px;padding:26px;border-radius:14px;background:var(--navy,#1b3f96);color:#fff;text-align:center}
-.cd-cta p{color:#dfe7f7;margin:0 0 14px}
-.cd-cta a{display:inline-block;margin:4px;padding:11px 22px;border-radius:26px;background:#fff;color:var(--navy,#1b3f96);font-weight:800;text-decoration:none}
-.cd-note{margin-top:28px;font-size:13px!important;color:#8090a5!important}
-</style>
+<link rel="stylesheet" href="css/conditions.css">
 <link rel="canonical" href="https://www.seoulthe1.com/conditions/carpal-tunnel">
-<script type="application/ld+json">
+<script type="application/ld+json" id="site-schema">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MedicalClinic", "MedicalBusiness"],
+      "@type": [
+        "MedicalClinic",
+        "MedicalBusiness"
+      ],
       "@id": "https://www.seoulthe1.com/#clinic",
       "name": "서울더원마취통증의학과의원",
-      "alternateName": ["서울더원마취통증의학과", "서울더원통증의학과", "Seoul The One Pain Clinic"],
+      "alternateName": [
+        "서울더원마취통증의학과",
+        "서울더원통증의학과",
+        "Seoul The One Pain Clinic"
+      ],
       "description": "경기도 성남시 분당구 판교(삼평동 판교우림더블유시티 2층)에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 20시까지 야간진료.",
       "url": "https://www.seoulthe1.com/",
       "telephone": "+82-31-697-8972",
@@ -58,28 +43,73 @@
         "addressRegion": "경기도",
         "addressCountry": "KR"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": 37.40199, "longitude": 127.10666 },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.40199,
+        "longitude": 127.10666
+      },
       "hasMap": "https://map.naver.com/p/search/서울더원마취통증의학과의원",
-      "areaServed": ["판교", "판교테크노밸리", "분당구", "성남시"],
+      "areaServed": [
+        "판교",
+        "판교테크노밸리",
+        "분당구",
+        "성남시"
+      ],
       "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00" }
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
       ],
       "isAcceptingNewPatients": true,
       "availableService": [
-        { "@type": "MedicalTherapy", "name": "관절치료 (SI 치료, 초음파 유도 주사치료)" },
-        { "@type": "MedicalTherapy", "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)" },
-        { "@type": "MedicalProcedure", "name": "신경성형시술 (PEN, 경막외 신경성형술)" },
-        { "@type": "MedicalTherapy", "name": "DNA(PDRN) 재생주사" },
-        { "@type": "MedicalTherapy", "name": "수액치료 (IV Therapy)" },
-        { "@type": "MedicalTherapy", "name": "체외충격파 (ESWT)" },
-        { "@type": "MedicalTherapy", "name": "도수치료" }
+        {
+          "@type": "MedicalTherapy",
+          "name": "관절치료 (SI 치료, 초음파 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "척추치료 (CI 치료, C-arm 영상 유도 주사치료)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "신경성형시술 (PEN, 경막외 신경성형술)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "DNA(PDRN) 재생주사"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "수액치료 (IV Therapy)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "체외충격파 (ESWT)"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "도수치료"
+        }
       ],
-      "employee": { "@id": "https://www.seoulthe1.com/#doctor" },
+      "employee": {
+        "@id": "https://www.seoulthe1.com/#doctor"
+      },
       "potentialAction": {
         "@type": "ReserveAction",
         "target": "https://booking.naver.com/booking/13/bizes/1378738"
       },
-      "sameAs": ["https://blog.naver.com/seoulthe1"]
+      "sameAs": [
+        "https://blog.naver.com/seoulthe1"
+      ]
     },
     {
       "@type": "Person",
@@ -87,20 +117,49 @@
       "name": "이원종",
       "jobTitle": "대표원장",
       "description": "마취통증의학과 전문의, 대한통증학회 통증분과인증의. 서울대학교병원 마취통증의학과 전공의 및 통증센터 전임의 수료.",
-      "hasOccupation": { "@type": "Occupation", "name": "마취통증의학과 전문의" },
-      "knowsAbout": ["통증의학", "마취통증의학", "초음파 유도 주사치료", "C-arm 유도 주사치료", "경막외 신경성형술"],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "마취통증의학과 전문의"
+      },
+      "knowsAbout": [
+        "통증의학",
+        "마취통증의학",
+        "초음파 유도 주사치료",
+        "C-arm 유도 주사치료",
+        "경막외 신경성형술"
+      ],
       "image": "https://www.seoulthe1.com/images/doctor.jpg",
       "url": "https://www.seoulthe1.com/about#doctor",
-      "worksFor": { "@id": "https://www.seoulthe1.com/#clinic" },
+      "worksFor": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      },
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 의과대학" },
-        { "@type": "CollegeOrUniversity", "name": "서울대학교 공과대학" }
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 의과대학"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "서울대학교 공과대학"
+        }
       ],
       "memberOf": [
-        { "@type": "Organization", "name": "대한마취통증의학회" },
-        { "@type": "Organization", "name": "대한통증학회" },
-        { "@type": "Organization", "name": "대한통증연구학회" },
-        { "@type": "Organization", "name": "대한척추통증학회" }
+        {
+          "@type": "Organization",
+          "name": "대한마취통증의학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한통증연구학회"
+        },
+        {
+          "@type": "Organization",
+          "name": "대한척추통증학회"
+        }
       ]
     },
     {
@@ -109,7 +168,9 @@
       "url": "https://www.seoulthe1.com/",
       "name": "서울더원마취통증의학과의원",
       "inLanguage": "ko-KR",
-      "publisher": { "@id": "https://www.seoulthe1.com/#clinic" }
+      "publisher": {
+        "@id": "https://www.seoulthe1.com/#clinic"
+      }
     }
   ]
 }
@@ -123,15 +184,19 @@
       "@id": "https://www.seoulthe1.com/conditions/carpal-tunnel#page",
       "url": "https://www.seoulthe1.com/conditions/carpal-tunnel",
       "name": "손목터널증후군, 밤에 손이 저려 깬다면",
+      "headline": "손목터널증후군, 밤에 손이 저려 깬다면",
       "description": "손목터널증후군(수근관증후군)은 손목 앞쪽의 좁은 통로에서 정중신경이 눌려 엄지·검지·중지가 저리고 감각이 둔해지는 질환입니다. 손목 보조기와 생활 습관 조절, 초음파 유도 주사치료 등 비수술 치료를 먼저 시행하며, 근육 위축이 진행되면 수술 상담이 필요할 수 있습니다.",
       "inLanguage": "ko-KR",
-      "lastReviewed": "2026-12-07",
       "dateModified": "2026-12-07",
       "isPartOf": {
         "@id": "https://www.seoulthe1.com/#website"
       },
       "publisher": {
         "@id": "https://www.seoulthe1.com/#clinic"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "환자 및 보호자"
       },
       "about": {
         "@type": "MedicalCondition",
@@ -140,6 +205,24 @@
           "수근관증후군",
           "손 저림",
           "Carpal Tunnel Syndrome"
+        ],
+        "signOrSymptom": [
+          {
+            "@type": "MedicalSymptom",
+            "name": "엄지·검지·중지와 약지 일부가 저림"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "밤이나 새벽에 손이 저려 잠을 깸"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "손을 털면 저림이 나아짐"
+          },
+          {
+            "@type": "MedicalSymptom",
+            "name": "물건을 자주 떨어뜨리거나 단추 잠그기가 어려움"
+          }
         ],
         "possibleTreatment": [
           {
@@ -198,8 +281,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "치료안내",
-          "item": "https://www.seoulthe1.com/treatment"
+          "name": "질환별 안내",
+          "item": "https://www.seoulthe1.com/conditions"
         },
         {
           "@type": "ListItem",
@@ -222,19 +305,23 @@
 </section>
 
 <article class="cd-wrap">
+  <nav class="cd-crumb"><a href="conditions">질환별 안내</a> › 손목터널증후군</nav>
   <h2 style="margin-top:0">손목터널증후군, 밤에 손이 저려 깬다면</h2>
   <div class="cd-sum">손목터널증후군(수근관증후군)은 손목 앞쪽의 좁은 통로에서 정중신경이 눌려 엄지·검지·중지가 저리고 감각이 둔해지는 질환입니다. 손목 보조기와 생활 습관 조절, 초음파 유도 주사치료 등 비수술 치료를 먼저 시행하며, 근육 위축이 진행되면 수술 상담이 필요할 수 있습니다.</div>
 
-  <h2>이런 증상이 있나요?</h2>
+  <h2>한눈에 보기</h2>
+  <table class="cd-facts"><tr><th>질환명</th><td>손목터널증후군 (수근관증후군, 손 저림)</td></tr><tr><th>영문명</th><td>Carpal Tunnel Syndrome</td></tr><tr><th>주요 증상</th><td>엄지·검지·중지와 약지 일부가 저림 · 밤이나 새벽에 손이 저려 잠을 깸 · 손을 털면 저림이 나아짐</td></tr><tr><th>흔히 생기는 분</th><td>키보드 작업이 많은 직장인, 임신 중이거나 당뇨가 있는 분</td></tr><tr><th>진료과</th><td>마취통증의학과(통증의학과)</td></tr><tr><th>본원 치료</th><td>관절치료 (SI 치료) · 도수치료·운동치료</td></tr></table>
+
+  <h2>손목터널증후군 증상</h2>
   <ul><li>엄지·검지·중지와 약지 일부가 저림</li><li>밤이나 새벽에 손이 저려 잠을 깸</li><li>손을 털면 저림이 나아짐</li><li>물건을 자주 떨어뜨리거나 단추 잠그기가 어려움</li></ul>
 
-  <h2>원인</h2>
+  <h2>손목터널증후군 원인</h2>
   <p>손목을 많이 쓰는 반복 작업(키보드·마우스, 요리, 육아), 임신, 당뇨병, 갑상선 질환 등이 위험 요인입니다.</p>
 
-  <h2>진단</h2>
+  <h2>손목터널증후군 진단</h2>
   <p>손목을 구부리거나 두드려 저림이 유발되는지 확인하고, 초음파로 정중신경의 붓기와 주변 구조를 확인합니다. 필요한 경우 신경전도검사를 의뢰합니다. 목디스크도 손 저림을 일으킬 수 있어 함께 감별합니다.</p>
 
-  <h2>서울더원마취통증의학과의원의 치료</h2>
+  <h2>손목터널증후군 치료 (서울더원마취통증의학과의원)</h2>
   <p>진찰과 검사 결과에 따라 아래 치료 중 필요한 방법을 선택하거나 함께 시행합니다.</p>
   <div class="cd-tx"><a href="treatment.html#care-01"><b>관절치료 (SI 치료)</b><span>초음파로 정중신경을 직접 보면서 신경 주변에 정확하게 주사치료를 시행해 염증과 붓기를 줄입니다.</span></a><a href="treatment.html#care-06"><b>도수치료·운동치료</b><span>손목과 팔뚝의 긴장을 풀고 신경이 부드럽게 움직이도록 돕는 운동을 지도합니다.</span></a></div>
 
@@ -244,11 +331,14 @@
   <h2>바로 진료가 필요한 경우</h2>
   <div class="cd-red"><p style="margin:0">엄지 아래 손바닥 근육이 눈에 띄게 줄어들거나 감각이 계속 없다면 신경 손상이 진행된 것일 수 있어 빠른 진료가 필요합니다.</p></div>
 
-  <h2>자주 묻는 질문</h2>
+  <h2>손목터널증후군 자주 묻는 질문</h2>
   <div class="cd-faq"><details open><summary>Q. 목디스크와 손목터널증후군은 어떻게 구분하나요?</summary><p>A. 두 질환 모두 손 저림이 생길 수 있습니다. 저림의 범위, 목 움직임과의 관계, 신경학적 진찰로 구분하며 필요 시 추가 검사를 진행합니다.</p></details><details open><summary>Q. 손목 보조기는 언제 차나요?</summary><p>A. 주로 잘 때 착용해 손목이 꺾이는 것을 막습니다. 증상에 따라 낮에도 착용을 권할 수 있습니다.</p></details><details open><summary>Q. 수술이 필요한 경우는요?</summary><p>A. 비수술 치료에도 증상이 계속되거나, 엄지 쪽 근육 위축과 감각 저하가 진행되면 수술 상담을 안내해 드립니다.</p></details></div>
 
+  <h2>판교에서 손목터널증후군 진료</h2>
+  <p>서울더원마취통증의학과의원은 판교테크노밸리(삼평동) 판교우림더블유시티 2층에 있습니다. 판교·분당·성남 지역에서 손목터널증후군 비수술 치료를 찾는 분들이 평일 저녁 20시까지 진료받을 수 있습니다.</p>
+
   <h2>함께 보면 좋은 질환</h2>
-  <div class="cd-rel"><a href="conditions/neck-disc">목디스크</a><a href="conditions/tennis-elbow">테니스엘보</a><a href="conditions/rotator-cuff">회전근개 질환</a></div>
+  <div class="cd-rel"><a href="conditions/neck-disc">목디스크</a><a href="conditions/tennis-elbow">테니스엘보</a><a href="conditions/rotator-cuff">회전근개 질환</a><a href="conditions">전체 질환 보기</a></div>
 
   <div class="cd-cta">
     <p>판교 우림W시티 2층 · 평일 09:00~20:00 야간진료</p>
