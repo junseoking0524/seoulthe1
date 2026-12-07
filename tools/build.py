@@ -13,7 +13,8 @@
   - conditions/*.html (질환별 페이지 + 목록 페이지, 메뉴에는 노출 안 됨)
   - sitemap.xml, llms.txt, llms-full.txt
 
-hours.html·location.html 본문의 시간/주소 문구는 직접 수정해야 합니다.
+진료시간·오시는 길 페이지 본문, 각 페이지 meta 설명의 시간/주소, 지도 표시 문구까지 모두
+site-info.json 한 곳에서 생성됩니다. (HTML 안의 <!--@site:이름--> 표시 구간은 직접 고치지 마세요.)
 """
 import html, json, os, re, datetime
 
@@ -28,13 +29,51 @@ PHONE = info['phone']
 H = info['hours']
 A = info['address']
 DOC = info['doctor']
+# 주소·시간 파생 문구 (모든 곳에서 이 값만 사용)
+A['line1'] = A['road']
+A['place'] = f"{A['building']} {A['unit']}"
+A['line2'] = f"{A['place']} ({A['dong']})"
+A['full'] = f"{A['line1']} {A['line2']}"
+A['street'] = A['line1'].split(A['locality'] + ' ', 1)[-1] + ' ' + A['line2']
+A['floor'] = A['unit'].split()[0]
+H['lunch'] = f"{H['lunch_start']} – {H['lunch_end']}"
+H['closed'] = f"{H['closed_days']} 휴진"
+H['note_mark'] = '※ ' + H['note']
+CLOSE_HOUR = int(H['weekday_close'][:2])
+
+
+def ko_time(t):
+    h, m = map(int, t.split(':'))
+    return f"{'오전' if h < 12 else '오후'} {(h - 12 if h > 12 else h):02d}:{m:02d}"
 TODAY = datetime.date.today().isoformat()
 CARE = {1: 'treatment.html#care-01', 2: 'treatment.html#care-02', 3: 'treatment.html#care-03',
         4: 'treatment.html#care-04', 5: 'treatment.html#care-05', 6: 'treatment.html#care-06'}
 MAIN_PAGES = ['index.html', 'about.html', 'treatment.html', 'hours.html', 'location.html', 'fees.html']
 
 
+OG_RE = re.compile(r'\n?<!--@og-->.*?<!--/@og-->', re.S)
+IMG_OF = {f"conditions/{p['slug']}.html": p['img'] for p in PAGES}
+
+
+def add_og(path, s):
+    """링크 공유 미리보기(Open Graph) 태그를 canonical 바로 뒤에 넣음"""
+    s = OG_RE.sub('', s)
+    t = re.search(r'<title>(.*?)</title>', s, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    c = re.search(r'<link rel="canonical" href="([^"]*)"[^>]*>', s)
+    if not (t and c):
+        return s
+    tags = [('og:type', 'website'), ('og:site_name', NAME), ('og:locale', 'ko_KR'),
+            ('og:title', html.unescape(t.group(1).strip())), ('og:description', html.unescape(d.group(1)) if d else ''),
+            ('og:url', c.group(1)), ('og:image', BASE + '/' + IMG_OF.get(path, 'images/fac-entrance.jpg'))]
+    block = '<!--@og-->' + ''.join(f'\n<meta property="{k}" content="{E(v)}">' for k, v in tags) + \
+        '\n<meta name="twitter:card" content="summary_large_image">\n<!--/@og-->'
+    return s.replace(c.group(0), c.group(0) + '\n' + block, 1)
+
+
 def write(path, text):
+    if path.endswith('.html'):
+        text = add_og(path, text)
     old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
     if old != text:
         open(path, 'w', encoding='utf-8').write(text)
@@ -49,7 +88,7 @@ FOOTER = (
     '<div><div class="fname">서울<span style="color:var(--orange-l)">더원</span>마취통증의학과의원</div>'
     f'<p class="faddr">{E(A["line1"])}<br>{E(A["line2"])}<br>대표전화 <a href="tel:{PHONE}">{PHONE}</a></p></div>'
     f'<div><div class="fh">진료시간</div><div class="ft">평일 {H["weekday_open"]} – {H["weekday_close"]}<br>점심 {H["lunch"]}<br><b>{E(H["closed"])}</b></div>'
-    f'<div class="ft-note">{E(H["note"])}</div></div>'
+    f'<div class="ft-note">{E(H["note_mark"])}</div></div>'
     '<div class="foot-btns">'
     f'<a class="o" href="{info["booking"]}" target="_blank" rel="noopener">네이버 예약하기</a>'
     '<a class="g" href="location.html">오시는 길</a>'
@@ -61,7 +100,7 @@ FOOTER = (
 clinic = {
     "@type": ["MedicalClinic", "MedicalBusiness"], "@id": BASE + "/#clinic", "name": NAME,
     "alternateName": info['alternateName'],
-    "description": f"경기도 성남시 분당구 판교(삼평동 판교우림더블유시티 2층)에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 {H['weekday_close'][:2]}시까지 야간진료.",
+    "description": f"경기도 성남시 분당구 판교({A['dong']} {A['building']} {A['floor']})에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 {CLOSE_HOUR}시까지 야간진료.",
     "url": BASE + "/", "telephone": "+82-" + PHONE[1:], "taxID": info['taxID'], "medicalSpecialty": "Anesthesia",
     "image": BASE + "/images/fac-entrance.jpg", "logo": BASE + "/images/logo.png",
     "address": {"@type": "PostalAddress", "streetAddress": A['street'], "addressLocality": A['locality'],
@@ -109,8 +148,45 @@ def apply_common(s):
     return s
 
 
+# ---------------------------------------------------------------- managed regions (본문 속 시간/주소)
+def hours_rows():
+    return (f'<div class="hours-row"><span class="lb">{E(H["weekday_label"])}</span><div><div class="hr-val"><span class="tm">{ko_time(H["weekday_open"])} – {ko_time(H["weekday_close"])}</span><span class="tag">야간진료</span></div></div></div>\n'
+            f'      <div class="hours-row"><span class="lb">점심시간</span><div><span class="tm">{ko_time(H["lunch_start"])} – {ko_time(H["lunch_end"])}</span><div class="nt">{E(H["note"])}</div></div></div>\n'
+            f'      <div class="hours-row" style="border-bottom:0"><span class="lb">{E(H["closed_days"].replace("·", " · "))}</span><div><span class="tm">휴진</span></div></div>\n'
+            f'      <div style="margin-top:22px;padding:18px 22px;background:var(--paper);border-radius:12px;font-size:13.5px;line-height:1.7;color:var(--gray)">{E(H["reception_note"])}</div>')
+
+
+COPY_STYLE = ('display:block;width:100%;text-align:left;margin-top:6px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);'
+              'border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:#243352;line-height:1.5;transition:border-color .2s,background .2s')
+REGIONS = {
+    'phone': PHONE,
+    'hours-table': hours_rows(),
+    'addr-copy': (f'<button class="copy-line" data-copy="{E(A["full"])}" style="{COPY_STYLE}">\n'
+                  f'        {E(A["full"])}\n'
+                  '        <span class="cp-state" style="display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--orange)">📋 클릭하여 주소 복사</span>\n'
+                  '      </button>'),
+    'building-chip': f'<button class="copy-chip" data-copy="{E(A["building"])}">{E(A["building"])} <span class="cp-ic">⧉</span></button>',
+}
+META = {
+    'hours.html': f"판교 야간진료 통증의학과. 평일 {H['weekday_open']}~{H['weekday_close']} (점심 {H['lunch_start']}~{H['lunch_end']}, {H['note'].replace(' · ', '·')}) / {H['closed']}. {NAME} {PHONE}.",
+    'location.html': f"판교 {NAME} 오시는 길: {A['full']}, 판교테크노밸리. 건물 주차장, 버스 정류장 안내. 전화 {PHONE}.",
+}
+REGION_RE = re.compile(r'(<!--@site:([\w-]+)-->)(.*?)(<!--/@site:\2-->)', re.S)
+
+
+def apply_regions(f, s):
+    s = REGION_RE.sub(lambda m: m.group(1) + REGIONS[m.group(2)] + m.group(4), s)
+    s = re.sub(r'href="tel:[^"]*"', f'href="tel:{PHONE}"', s)
+    s = re.sub(r"(var PLACE = ')[^']*(';)", lambda m: m.group(1) + A['place'] + m.group(2), s)
+    s = re.sub(r"(var LAT = )[\d.]+(, LNG = )[\d.]+", lambda m: f"{m.group(1)}{info['geo']['lat']}{m.group(2)}{info['geo']['lng']}", s)
+    s = re.sub(r'(<meta name="description" content="[^"]*?평일 )\d{1,2}(시)', lambda m: f"{m.group(1)}{CLOSE_HOUR}{m.group(2)}", s, count=1)
+    if f in META:
+        s = re.sub(r'(<meta name="description" content=")[^"]*(">)', lambda m: m.group(1) + E(META[f]) + m.group(2), s, count=1)
+    return s
+
+
 for f in sorted(x for x in os.listdir('.') if x.endswith('.html')):
-    write(f, apply_common(open(f, encoding='utf-8').read()))
+    write(f, apply_regions(f, apply_common(open(f, encoding='utf-8').read())))
 
 # ---------------------------------------------------------------- js/site.js
 js = open('js/site.js', encoding='utf-8').read()
@@ -120,6 +196,7 @@ for key, val in [('PHONE', PHONE), ('PHONE_TEL', 'tel:' + PHONE), ('BOOK_URL', i
     js = re.sub(r"(var %s = ')[^']*(';)" % key, lambda m: m.group(1) + val + m.group(2), js)
 js = re.sub(r"(<div class=\"ft\">)[^']*(</div>')",
             lambda m: m.group(1) + f'평일 {H["weekday_open"]} – {H["weekday_close"]}<br>점심 {H["lunch"]}<br><b>{H["closed"]}</b>' + m.group(2), js)
+js = re.sub(r'(<div class="ft-note">)[^<]*(</div>)', lambda m: m.group(1) + H['note_mark'] + m.group(2), js)
 write('js/site.js', js)
 
 # ---------------------------------------------------------------- condition pages
@@ -131,7 +208,7 @@ HEAD_LINKS = '''<link rel="icon" href="images/favicon.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/conditions.css">'''
 CTA = f'''<div class="cd-cta">
-    <p>판교 우림W시티 2층 · 평일 {H['weekday_open']}~{H['weekday_close']} 야간진료</p>
+    <p>판교 {A['building_short']} {A['floor']} · 평일 {H['weekday_open']}~{H['weekday_close']} 야간진료</p>
     <a href="tel:{PHONE}">전화 {PHONE}</a>
     <a href="{info['booking']}" target="_blank" rel="noopener">네이버 예약</a>
   </div>'''
@@ -175,8 +252,8 @@ def condition_page(p):
     facts_html = ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in facts)
     review_line = (f'의학 감수: {DOC["title"]} {DOC["name"]} (마취통증의학과 전문의) · 감수일 {rv["date"]}'
                    if rv else f'{NAME}')
-    local = (f'{NAME}은 판교테크노밸리(삼평동) 판교우림더블유시티 2층에 있습니다. 판교·분당·성남 지역에서 '
-             f'{p["name"]} 비수술 치료를 찾는 분들이 평일 저녁 {H["weekday_close"][:2]}시까지 진료받을 수 있습니다.')
+    local = (f'{NAME}은 판교테크노밸리({A['dong']}) {A['building']} {A['floor']}에 있습니다. 판교·분당·성남 지역에서 '
+             f'{p["name"]} 비수술 치료를 찾는 분들이 평일 저녁 {CLOSE_HOUR}시까지 진료받을 수 있습니다.')
     desc = p['summary'][:150]
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -314,11 +391,11 @@ basic = f'''# {NAME}
 
 ## 기본 정보
 - 정식 명칭: {NAME}
-- 주소: {A['line1']} {A['line2']}
+- 주소: {A['full']} (건물명 약칭: {A['building_short']})
 - 전화: {PHONE}
 - 진료과목: 마취통증의학과
-- 진료시간: 평일(월~금) {H['weekday_open']}~{H['weekday_close']}, 점심 {H['lunch']}, {H['closed']} ({H['note'].lstrip('※ ')})
-- 주차: 판교우림더블유시티 건물 주차장
+- 진료시간: 평일(월~금) {H['weekday_open']}~{H['weekday_close']}, 점심 {H['lunch']}, {H['closed']} ({H['note']})
+- 주차: {A['building']} 건물 주차장
 - 대중교통: 버스 '실리콘파크·삼성중공업'(07782) 또는 '이노밸리A동·오콘'(07666) 정류장 하차
 - 예약: 네이버 예약 {info['booking']}
 

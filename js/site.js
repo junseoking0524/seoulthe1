@@ -7,7 +7,7 @@
   var PHONE_TEL = 'tel:031-697-8972';
   var BOOK_URL = 'https://booking.naver.com/booking/13/bizes/1378738';
   var BLOG_URL = 'https://blog.naver.com/seoulthe1';
-  var ADDR = '경기 성남시 분당구 판교로255번길 9-22<br>판교우림더블유시티 2층 218,223호 (삼평동)';
+  var ADDR = '경기 성남시 분당구 판교로255번길 9-22<br>판교우림더블유시티 2층 218·223호 (삼평동)';
 
   // ---- 네비게이션 메뉴 ----
   var MENUS = [

@@ -49,16 +49,11 @@
 python3 tools/build.py
 ```
 
-자동 갱신: 전 페이지 푸터, 병원 구조화 데이터(schema), `js/site.js` 연락처 설정값, `conditions/` 페이지, `sitemap.xml`, `llms.txt`, `llms-full.txt`
-직접 수정: `hours.html`, `location.html` 본문의 시간·주소 문구
+자동 갱신: 전 페이지 푸터, 병원 구조화 데이터(schema), 링크 공유 미리보기(og 태그), `js/site.js` 연락처 설정값, 진료시간 페이지 시간표·전화번호, 오시는 길 페이지 주소 복사·지도 표시 문구, 페이지 설명(meta), `conditions/` 페이지, `sitemap.xml`, `llms.txt`, `llms-full.txt`
+
+HTML 안의 `<!--@site:이름-->` ~ `<!--/@site:이름-->`, `<!--@og-->` 구간은 스크립트가 덮어쓰므로 직접 고치지 마세요.
 
 질환별 페이지(`/conditions`)는 메뉴에 노출하지 않고 sitemap·llms.txt로만 검색엔진/AI에 공개합니다.
 
 ## 연락처/링크 수정 (참고)
-`js/site.js` 상단의 설정값에서 한 번에 바꿀 수 있습니다.
-- 전화: `PHONE`, `PHONE_TEL`
-- 네이버 예약: `BOOK_URL` = https://booking.naver.com/booking/13/bizes/1378738
-- 블로그: `BLOG_URL` = https://blog.naver.com/seoulthe1
-- 주소: `ADDR`
-
-진료시간(도수·물리치료는 점심시간 없이 진료 문구 포함)은 `js/site.js` 의 `footerHTML()` 과 `hours.html` 에 있습니다.
+`tools/site-info.json` 을 고친 뒤 `python3 tools/build.py` 를 실행하세요. `js/site.js` 설정값도 이 스크립트가 함께 바꿉니다.
