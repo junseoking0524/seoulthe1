@@ -118,7 +118,7 @@ clinic = {
     "@type": ["MedicalClinic", "MedicalBusiness"], "@id": BASE + "/#clinic", "name": NAME,
     "alternateName": info['alternateName'],
     "description": f"경기도 성남시 분당구 판교({A['dong']} {A['building']} {A['floor']})에 위치한 마취통증의학과 의원. 초음파·C-arm 유도 주사치료, 신경성형시술(PEN), 재생주사·수액치료, 체외충격파, 도수치료 등 비수술 통증 치료. 평일 {CLOSE_HOUR}시까지 야간진료.",
-    "url": BASE + "/", "telephone": "+82-" + PHONE[1:], "taxID": info['taxID'], "medicalSpecialty": "Anesthesia",
+    "url": BASE + "/", "telephone": "+82-" + PHONE[1:], "taxID": info['taxID'], "medicalSpecialty": ["Anesthesia", "Musculoskeletal", "Physiotherapy", "Neurologic", "PrimaryCare"],
     "image": BASE + "/images/fac-entrance.jpg", "logo": BASE + "/images/logo.png",
     "address": {"@type": "PostalAddress", "streetAddress": A['street'], "addressLocality": A['locality'],
                 "addressRegion": A['region'], "addressCountry": "KR"},
@@ -499,7 +499,7 @@ basic = f'''# {NAME}
 - 정식 명칭: {NAME}
 - 주소: {A['full']} (건물명 약칭: {A['building_short']})
 - 전화: {PHONE}
-- 진료과목: 마취통증의학과
+- 진료과목: 마취통증의학과, 정형외과, 재활의학과, 신경외과, 내과, 가정의학과 (대표원장은 마취통증의학과 전문의)
 - 진료시간: 평일(월~금) {H['weekday_open']}~{H['weekday_close']}, 점심 {H['lunch']}, {H['closed']} ({H['note']})
 - 주차: {A['building']} 건물 주차장
 - 대중교통: 버스 '실리콘파크·삼성중공업'(07782) 또는 '이노밸리A동·오콘'(07666) 정류장 하차
