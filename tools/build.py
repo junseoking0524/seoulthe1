@@ -40,6 +40,22 @@ H['lunch'] = f"{H['lunch_start']} – {H['lunch_end']}"
 H['closed'] = f"{H['closed_days']} 휴진"
 H['note_mark'] = '※ ' + H['note']
 CLOSE_HOUR = int(H['weekday_close'][:2])
+_TOK = {'{OPEN}': H['weekday_open'], '{CLOSE}': H['weekday_close'], '{CLOSE12}': str(CLOSE_HOUR - 12 if CLOSE_HOUR > 12 else CLOSE_HOUR), '{PHONE}': PHONE}
+
+
+def _fill(x):
+    if isinstance(x, str):
+        for k, v in _TOK.items():
+            x = x.replace(k, v)
+        return x
+    if isinstance(x, list):
+        return [_fill(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _fill(v) for k, v in x.items()}
+    return x
+
+
+MT = _fill(json.load(open('tools/manual-therapy.json', encoding='utf-8')))
 
 
 def ko_time(t):
@@ -47,12 +63,13 @@ def ko_time(t):
     return f"{'오전' if h < 12 else '오후'} {(h - 12 if h > 12 else h):02d}:{m:02d}"
 TODAY = datetime.date.today().isoformat()
 CARE = {1: 'treatment.html#care-01', 2: 'treatment.html#care-02', 3: 'treatment.html#care-03',
-        4: 'treatment.html#care-04', 5: 'treatment.html#care-05', 6: 'treatment.html#care-06'}
+        4: 'treatment.html#care-04', 5: 'treatment.html#care-05', 6: 'manual-therapy'}
 MAIN_PAGES = ['index.html', 'about.html', 'treatment.html', 'hours.html', 'location.html', 'fees.html']
 
 
 OG_RE = re.compile(r'\n?<!--@og-->.*?<!--/@og-->', re.S)
 IMG_OF = {f"conditions/{p['slug']}.html": p['img'] for p in PAGES}
+IMG_OF['manual-therapy.html'] = MT['img']
 
 
 def add_og(path, s):
@@ -330,6 +347,95 @@ os.makedirs('conditions', exist_ok=True)
 for p in PAGES:
     write(f"conditions/{p['slug']}.html", condition_page(p))
 
+
+# ---------------------------------------------------------------- 도수치료 전용 페이지 (/manual-therapy)
+def therapy_page(t):
+    url = f"{BASE}/{t['slug']}"
+    graph = [
+        {"@type": "MedicalWebPage", "@id": url + "#page", "url": url, "name": t['title'], "description": t['summary'],
+         "inLanguage": "ko-KR", "dateModified": TODAY, "isPartOf": {"@id": BASE + "/#website"},
+         "publisher": {"@id": BASE + "/#clinic"}, "mainEntity": {"@id": url + "#faq"},
+         "about": {"@type": "MedicalTherapy", "name": t['name'], "alternateName": t['alt'] + [t['en']],
+                   "relevantSpecialty": "PhysicalTherapy",
+                   "contraindication": "뼈 질환·골다공증이 있는 경우 의료진 상담 후 결정",
+                   "provider": {"@id": BASE + "/#clinic"}}},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": x['q'], "acceptedAnswer": {"@type": "Answer", "text": x['a']}} for x in t['faq']]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "치료안내", "item": BASE + "/treatment"},
+            {"@type": "ListItem", "position": 3, "name": t['name'], "item": url}]}]
+    facts = ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in t['facts'])
+    feats = ''.join(f'<a><b>{E(k)}</b><span>{E(v)}</span></a>' for k, v in t['features'])
+    steps = ''.join(f'<tr><th>{i}. {E(k)}</th><td>{E(v)}</td></tr>' for i, (k, v) in enumerate(t['steps'], 1))
+    who = '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in t['who']) + '</ul>'
+    rtx = ''.join(f'<a href="{h}">{E(n)}</a>' for n, h in t['related_tx'])
+    conds = ''.join(f'<a href="conditions/{s}">{E(names[s])}</a>' for s in t['conditions'])
+    cautions = ''.join(f'<li>{E(x)}</li>' for x in t['cautions'])
+    faq = ''.join(f'<details open><summary>Q. {E(x["q"])}</summary><p>A. {E(x["a"])}</p></details>' for x in t['faq'])
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>{E(t['title'])} | {NAME}</title>
+<meta name="description" content="{E(t['summary'][:155])}">
+{HEAD_LINKS}
+<link rel="canonical" href="{url}">
+{SITE_SCHEMA}
+<script type="application/ld+json">
+{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)}
+</script>
+</head>
+<body data-page="treatment">
+<header id="site-header"></header>
+<section class="subhero" style="background-image:url('{t['img']}');background-size:cover;background-position:center">
+  <div class="en">{E(t['en'])}</div>
+  <h1>판교 {E(t['name'])}</h1>
+</section>
+<article class="cd-wrap">
+  <nav class="cd-crumb"><a href="treatment">치료안내</a> › {E(t['name'])}</nav>
+  <h2 style="margin-top:0">{E(t['title'])}</h2>
+  <div class="cd-sum">{E(t['summary'])}</div>
+
+  <h2>한눈에 보기</h2>
+  <table class="cd-facts">{facts}</table>
+
+  <h2>서울더원 도수치료의 특징</h2>
+  <div class="cd-tx">{feats}</div>
+
+  <h2>이런 분께 도수치료를 권합니다</h2>
+  {who}
+
+  <h2>도수치료 진행 순서</h2>
+  <table class="cd-facts">{steps}</table>
+
+  <h2>함께 계획할 수 있는 치료</h2>
+  <div class="cd-rel">{rtx}</div>
+
+  <h2>도수치료 주의사항</h2>
+  <div class="cd-red"><ul style="margin:0">{cautions}</ul></div>
+
+  <h2>판교 도수치료 자주 묻는 질문</h2>
+  <div class="cd-faq">{faq}</div>
+
+  <h2>관련 질환 안내</h2>
+  <div class="cd-rel">{conds}<a href="conditions">전체 질환 보기</a></div>
+
+  {CTA}
+
+  <p class="cd-note">이 글은 일반적인 건강 정보입니다. 정확한 진단과 치료 방법은 진료를 통해 결정되며, 치료 효과와 부작용은 개인에 따라 다를 수 있습니다.<br>{NAME} · 최종 수정 {TODAY}</p>
+</article>
+{FOOTER}
+{SCRIPTS}
+</body>
+</html>
+"""
+
+
+write(f"{MT['slug']}.html", therapy_page(MT))
+
 # hub page (/conditions)
 hub_url = BASE + '/conditions'
 hub_schema = {"@context": "https://schema.org", "@graph": [
@@ -375,7 +481,7 @@ hub = f'''<!DOCTYPE html>
 write('conditions/index.html', hub)
 
 # ---------------------------------------------------------------- sitemap
-urls = [('/', '1.0'), ('/about', '0.9'), ('/treatment', '0.9'), ('/hours', '0.8'), ('/location', '0.8'), ('/fees', '0.6'),
+urls = [('/', '1.0'), ('/about', '0.9'), ('/treatment', '0.9'), ('/manual-therapy', '0.9'), ('/hours', '0.8'), ('/location', '0.8'), ('/fees', '0.6'),
         ('/conditions', '0.8')] + [(f"/conditions/{p['slug']}", '0.7') for p in PAGES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{BASE}{u if u != "/" else "/"}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n'
@@ -410,11 +516,12 @@ basic = f'''# {NAME}
 - 신경성형시술(PEN): 경추(C-PEN)·요추(L-PEN) 경막외 신경성형술. 디스크·척추관협착증·만성 요통 대상, 국소마취
 - 재생주사·수액치료: DNA(PDRN) 재생주사, 1인실 맞춤 수액(영양·피로·감기몸살·두통·신경통 등)
 - 체외충격파(ESWT): 관절·인대·힘줄의 만성 염증
-- 도수치료: 물리치료사의 도수·운동치료
+- 도수치료: 전문의 진찰 후 치료사의 1:1 도수·운동치료. 도수치료·물리치료는 점심시간 없이 진행 ({BASE}/manual-therapy)
 
 ## 주요 페이지
 - [병원 소개·의료진]({BASE}/about)
 - [치료 안내]({BASE}/treatment)
+- [판교 도수치료]({BASE}/manual-therapy)
 - [진료시간]({BASE}/hours)
 - [오시는 길]({BASE}/location)
 - [비급여 항목]({BASE}/fees)
@@ -426,6 +533,7 @@ cond_list = '\n## 질환별 안내\n' + ''.join(
 write('llms.txt', basic + cond_list + f'\n전체 내용: {BASE}/llms-full.txt\n')
 
 full = basic + '\n---\n'
+full += f"\n# 도수치료\n출처: {BASE}/manual-therapy\n\n{MT['summary']}\n\n" + ''.join(f'- {k}: {v}\n' for k, v in MT['facts']) + '\n## 자주 묻는 질문\n' + ''.join(f"Q. {x['q']}\nA. {x['a']}\n\n" for x in MT['faq']) + '---\n'
 for p in PAGES:
     full += f"\n# {p['name']} ({', '.join(p['alt'])})\n출처: {BASE}/conditions/{p['slug']}\n\n{p['summary']}\n\n"
     full += '## 증상\n' + ''.join(f'- {s}\n' for s in p['symptoms'])
@@ -438,7 +546,7 @@ for p in PAGES:
 write('llms-full.txt', full)
 
 # ---------------------------------------------------------------- validate JSON-LD
-for f in MAIN_PAGES + [f"conditions/{p['slug']}.html" for p in PAGES] + ['conditions/index.html']:
+for f in MAIN_PAGES + ['manual-therapy.html'] + [f"conditions/{p['slug']}.html" for p in PAGES] + ['conditions/index.html']:
     for m in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', open(f, encoding='utf-8').read(), re.S):
         json.loads(m)
 print('done:', len(PAGES), 'condition pages')

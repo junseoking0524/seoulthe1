@@ -25,11 +25,12 @@
 - 신경성형시술(PEN): 경추(C-PEN)·요추(L-PEN) 경막외 신경성형술. 디스크·척추관협착증·만성 요통 대상, 국소마취
 - 재생주사·수액치료: DNA(PDRN) 재생주사, 1인실 맞춤 수액(영양·피로·감기몸살·두통·신경통 등)
 - 체외충격파(ESWT): 관절·인대·힘줄의 만성 염증
-- 도수치료: 물리치료사의 도수·운동치료
+- 도수치료: 전문의 진찰 후 치료사의 1:1 도수·운동치료. 도수치료·물리치료는 점심시간 없이 진행 (https://www.seoulthe1.com/manual-therapy)
 
 ## 주요 페이지
 - [병원 소개·의료진](https://www.seoulthe1.com/about)
 - [치료 안내](https://www.seoulthe1.com/treatment)
+- [판교 도수치료](https://www.seoulthe1.com/manual-therapy)
 - [진료시간](https://www.seoulthe1.com/hours)
 - [오시는 길](https://www.seoulthe1.com/location)
 - [비급여 항목](https://www.seoulthe1.com/fees)

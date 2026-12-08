@@ -471,3 +471,4 @@ h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
   /* 야간진료 태그를 시간 아래 줄로 */
   .hr-val{flex-direction:column;align-items:flex-start;gap:7px}
 }
+html,body{overflow-x:clip;max-width:100%}
